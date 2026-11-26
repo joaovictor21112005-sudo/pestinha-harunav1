@@ -1,0 +1,25 @@
+{
+  "nome": "Haruna",
+  "seed": 32452843,
+  "temperamento": {
+    "CURIOUS": 0.8,
+    "CARESS->CALM": 0.5,
+    "NOVELTY->CURIOUS": 0.7
+  },
+  "brincadeira": {
+    "bola": 0.4,
+    "arremesso": 0.2,
+    "postit": 0.3
+  },
+  "reacao_notebook": "bravo",
+  "descricao": "Preguiçosa, direta e debochada. Uma companheira de visual dark, humor seco e personalidade própria.",
+  "aparencia": {
+    "moldura": "#9B4DFF",
+    "casca": "#100B18",
+    "tela": "#1B1028",
+    "olho": "#BFC5D8",
+    "brilho": "#F0E8FF",
+    "arte": "haruna",
+    "acessorios": {}
+  }
+}

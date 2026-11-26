@@ -21,7 +21,7 @@ public class PetView extends View {
     private final float[] shape={30,40,.14f,0,0,0};
     private float[] target={30,40,.14f,0,0,0};
     private long previous=0;
-    public PetView(Context c){super(c);setLayerType(View.LAYER_TYPE_SOFTWARE,null);setContentDescription("Pestinha");detailed=PetArt.load(c,"bryan",frame);}
+    public PetView(Context c){super(c);setLayerType(View.LAYER_TYPE_SOFTWARE,null);setContentDescription("Mascote virtual");detailed=PetArt.load(c,"bryan",frame);}
     public void appearance(JSONObject data){
         frame=Color.parseColor("#63e56f");shell=Color.parseColor("#101512");screen=Color.parseColor("#171e19");eye=Color.parseColor("#3ee877");shine=Color.parseColor("#c8ffd8");tie=glasses=helmet=bow=beard=sash=0;lulaStyle=false;
         if(data!=null){lulaStyle="lula".equals(data.optString("estilo"));frame=color(data,"moldura",frame);shell=color(data,"casca",shell);screen=color(data,"tela",screen);eye=color(data,"olho",eye);shine=color(data,"brilho",shine);JSONObject accessories=data.optJSONObject("acessorios");if(accessories!=null){if(accessories.has("faixa"))sash=color(accessories,"faixa",Color.GREEN);if(accessories.has("laco"))bow=color(accessories,"laco",Color.MAGENTA);if(accessories.has("barba"))beard=color(accessories,"barba",Color.WHITE);if(accessories.has("gravata"))tie=color(accessories,"gravata",Color.parseColor("#b3261e"));if(accessories.has("oculos"))glasses=color(accessories,"oculos",Color.LTGRAY);if(accessories.has("elmo_viking"))helmet=color(accessories,"elmo_viking",Color.rgb(119,146,156));}}artId=data==null?"bryan":data.optString("arte",lulaStyle?"lula":helmet!=0?"mimir":bow!=0?"luna":tie!=0?"jorge":"bryan");detailedAccessories=!artId.equals("bryan");detailed=PetArt.load(getContext(),artId,frame);invalidate();
@@ -35,7 +35,7 @@ public class PetView extends View {
         if(helmet!=0&&detailed==null){canvas.translate(0,4);canvas.scale(.78f,.78f);}
         if(detailed!=null)canvas.scale(.84f,.84f);
         canvas.rotate(bodyAngle);if(emotion.equals("dormindo"))canvas.translate(0,(float)Math.sin(now/1000.0*1.6)*1.5f);
-        if(detailed!=null){p.setShader(null);p.setAlpha(255);canvas.drawBitmap(detailed,null,new RectF(-65,-65,65,65),p);}
+        if(detailed!=null){p.setShader(null);p.setAlpha(255);RectF dst="haruna".equals(artId)?new RectF(-44.6f,-65,44.6f,65):new RectF(-65,-65,65,65);canvas.drawBitmap(detailed,null,dst,p);}
         else {
         p.setStyle(Paint.Style.FILL);p.setShader(new LinearGradient(-60,-47,60,47,new int[]{mix(frame,Color.WHITE,.65f),frame,shade(frame,.53f)},new float[]{0,.35f,1},Shader.TileMode.CLAMP));canvas.drawRoundRect(-62,-47,62,47,22,22,p);p.setShader(null);
         p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(1);p.setColor(mix(frame,Color.WHITE,.75f));canvas.drawRoundRect(-60,-45,60,45,20,20,p);
@@ -49,7 +49,7 @@ public class PetView extends View {
         }
         if(tie!=0&&!detailedAccessories)drawTie(canvas);
         float blink=now%4800<110?.08f:1;
-        for(int side:new int[]{-1,1}){
+        if(!"haruna".equals(artId)) for(int side:new int[]{-1,1}){
             float w=shape[0]*(detailed!=null?.78f:lulaStyle?.9f:1),h=Math.max(3,shape[1]*blink*(detailed!=null?(artId.equals("lula")?.65f:.8f):lulaStyle?.9f:1)),cx=side*(detailed!=null?18:24),cy=shape[5]+(detailed==null?0:artId.equals("lula")?-5:artId.equals("jorge")?-8:artId.equals("mimir")?9:artId.equals("luna")?7:0);if(emotion.equals("curioso")&&side==1)h*=1.15f;
             if(caressing){p.setStyle(Paint.Style.STROKE);p.setColor(eye);p.setStrokeWidth(5);p.setStrokeCap(Paint.Cap.ROUND);canvas.drawArc(cx-15,cy-8,cx+15,cy+14,180,180,false,p);p.setStyle(Paint.Style.FILL);continue;}
             float top=cy-h/2;Path eyePath=new Path();eyePath.addRoundRect(cx-w/2,top,cx+w/2,top+h,Math.min(w,h)*.38f,Math.min(w,h)*.38f,Path.Direction.CW);

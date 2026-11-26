@@ -6,7 +6,7 @@ import java.io.InputStream;
 
 /** One registry for selection, safe memory paths and definition-based backup validation. */
 final class Characters {
-    private static final String[] IDS={"bryan","jorge","mimir","luna","lula"};
+    private static final String[] IDS={"bryan","jorge","mimir","luna","lula","haruna"};
     static String id(int index){return index>=0&&index<IDS.length?IDS[index]:IDS[0];}
     static int index(String id){for(int i=0;i<IDS.length;i++)if(IDS[i].equals(id))return i;return 0;}
     static String normalize(String id){return IDS[index(id)];}

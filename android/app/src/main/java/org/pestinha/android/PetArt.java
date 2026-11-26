@@ -16,7 +16,12 @@ final class PetArt {
         if(cache.containsKey(key))return cache.get(key);
         try {
             Bitmap image;
-            if(id.equals("lula")){
+            if(id.equals("haruna")){
+                try(InputStream in=context.getAssets().open("art/haruna.png")){
+                    BitmapFactory.Options options=new BitmapFactory.Options();options.inSampleSize=1;image=BitmapFactory.decodeStream(in,null,options);
+                }
+                if(image==null)return null;
+            }else if(id.equals("lula")){
                 if(president==null)try(InputStream in=context.getAssets().open("art/presidente-hd.png")){
                     BitmapFactory.Options options=new BitmapFactory.Options();options.inSampleSize=2;president=BitmapFactory.decodeStream(in,null,options);
                 }
@@ -32,7 +37,7 @@ final class PetArt {
             int[] pixels=new int[w*h];image.getPixels(pixels,0,w,0,0,w,h);
             clean(pixels,w,h);
             float[] target=new float[3],hsv=new float[3];Color.colorToHSV(frame,target);
-            for(int i=0;i<pixels.length;i++){
+            for(int i=0;i<pixels.length&&!id.equals("haruna");i++){
                 int value=pixels[i];if(Color.alpha(value)<8)continue;
                 Color.colorToHSV(value,hsv);
                 boolean border=id.equals("lula")?(hsv[0]<12||hsv[0]>345):(hsv[0]>75&&hsv[0]<150);
